@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jonathan Ariel Sotelo — Guitarrista profesional</title>
+
+  <!-- Google Font (sans-serif, moderna) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #000;
+      --card: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.6);
+      --accent: #1dd1a1; /* acento turquesa brillante - puedes cambiar */
+      --accent-2: #ff6b6b;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --maxw: 1100px;
+      --fw-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--fw-sans);
+      background:var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Background image layer (pon aquí tu imagen de guitarra) */
+    .bg{
+      position:fixed;
+      inset:0;
+      background-position:center;
+      background-size:cover;
+      background-repeat:no-repeat;
+      filter:brightness(0.35);
+      z-index:-2;
+    }
+    .overlay{
+      position:fixed; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.6));
+      z-index:-1;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:40px auto;
+      padding:36px;
+    }
+
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .logo{
+      width:72px; height:72px; border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:#000; font-size:50px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+    .title h1{margin:0; font-size:20px; letter-spacing:0.2px}
+    .title p{margin:2px 0 0; color:var(--muted); font-size:14px;}
+
+    nav{
+      display:flex; gap:12px; align-items:center;
+    }
+    .btn{
+      background:transparent; border:1px solid rgba(255,255,255,0.08); padding:10px 14px; border-radius:10px; color:#fff;
+      text-decoration:none; font-size:14px;
+    }
+    .btn.cta{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#000; border:none; font-weight:600; }
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:start;
+    }
+
+    .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #ff9800;
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: #ffa733;
+}
+
+
+    /* Left column */
+    .card{
+      background:var(--card);
+      padding:22px;
+      border-radius:var(--radius);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+    .about h2{margin-top:0; margin-bottom:8px}
+    .about p{color:var(--muted); margin:0; white-space:pre-wrap;}
+
+    .videos{
+      margin-top:18px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .video-group h3{margin:0 0 8px; font-size:16px}
+    .video-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+    .video-placeholder{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:10px;
+      padding:6px;
+      position:relative;
+      aspect-ratio:16/9;
+    }
+    .small{font-size:13px; color:var(--muted); margin-top:6px}
+
+    /* Audio player */
+    .audio-area{margin-top:18px; display:flex; flex-direction:column; gap:10px}
+    .drop{
+      border:1px dashed rgba(255,255,255,0.07);
+      padding:12px;
+      border-radius:10px;
+      text-align:center; color:var(--muted);
+      background:linear-gradient(180deg, transparent, rgba(255,255,255,0.01));
+    }
+    audio{width:100%; margin-top:8px}
+
+    /* Right column (aside) */
+    aside{
+      display:flex; flex-direction:column; gap:16px;
+    }
+    .contact .meta{color:var(--muted); font-size:14px; margin-top:8px}
+    .socials{display:flex; gap:8px; margin-top:10px}
+    .socials a{display:inline-flex; padding:8px; border-radius:10px; background:var(--glass); text-decoration:none; color:#fff; align-items:center; gap:8px; font-size:13px}
+
+    footer{margin-top:32px; text-align:center; color:var(--muted); font-size:13px; padding:30px 0}
+
+    /* responsive */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr; padding-bottom:40px}
+      .video-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:560px){
+      .video-grid{grid-template-columns:1fr}
+      .brand .logo{width:56px;height:56px}
+      .container{padding:18px}
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    Hecho: se estableció una imagen de fondo por defecto llamada 'bg-guitarra.jpg'.
+    Pasos para usarla:
+      1) Descargá la imagen que prefieras del carrusel que aparece en la conversación.
+      2) Renombrala a "bg-guitarra.jpg" y colocala en el mismo directorio que este archivo.
+      3) Si preferís no descargar, podés abrir la consola y usar loadBg(file) con un archivo local (hay una función JS abajo).
+
+    Si querés que yo inyecte directamente la URL de alguna de las imágenes mostradas, decime cuál (1-4) y la reemplazo en el archivo.
+  -->
+
+  <div class="bg" id="bg" aria-hidden="true" style="background-image:url('bg-guitarra.jpg');"></div>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🎸</div>
+        <div class="title">
+          <h1>Jonathan Ariel Sotelo</h1>
+          <p>Guitarrista profesional y productor musical</p>
+          <p style="color:var(--muted); margin-top:6px; font-size:13px">Más de 20 años de experiencia como músico</p>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="#about">Sobre mí</a>
+        <a class="btn" href="#videos">Videos</a>
+        <a class="btn" href="#audio">Audio</a>
+        <a class="btn cta" href="#contact">Contactar</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- LEFT COLUMN -->
+      <section>
+        <div class="card about" id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">Sobre mí</h2>
+          <p>
+Tengo más de 20 años tocando la guitarra, me destaco por mis estilos variados en el instrumento y por mi rápida adaptabilidad en un entorno nuevo. Tengo formación musical autodidácta en gran medida y también por ser alumno recibido del instituto de música contemporánea (IMC). Actualmente me encuentro tocando con una banda de cumbia llamada "Simplemente Rafa" de un destacado y popular cantante de Chaco. También he tocado con varias bandas de cumbia desde los 16 años y en mi tiempo de estudiante toqué en bandas de Jazz Fusion. Actualmente me encuentro en búsqueda de banda nueva para continuar expandiendo mis conocimientos y mi bagaje de experiencia.
+          </p>
+
+          <!-- VIDEOS -->
+          <div class="videos card" id="videos" style="margin-top:18px; padding:16px;">
+            <div class="video-group">
+              <h3>Videos tocando Cumbia</h3>
+              <div class="video-grid" id="cumbia-videos">
+                <div class="video-placeholder">
+                  <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px">Inserta aquí tu primer video de Cumbia</div>
+                </div>
+                <div class="video-placeholder"><div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px">Segundo video</div></div>
+              </div>
+            </div>
+
+            <div class="video-group" style="margin-top:12px">
+              <h3>Videos tocando Jazz Fusion</h3>
+              <div class="video-grid" id="jazz-videos">
+                <div class="video-placeholder"><div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px">Video Jazz 1</div></div>
+                <div class="video-placeholder"><div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px">Video Jazz 2</div></div>
+              </div>
+            </div>
+
+            <div class="video-group" style="margin-top:12px">
+              <h3>Videos tocando Folclore</h3>
+              <div class="video-grid" id="folclore-videos">
+                <div class="video-placeholder"><div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px">Video Folclore 1</div></div>
+                <div class="video-placeholder"><div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px">Video Folclore 2</div></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- AUDIO -->
+          <div class="audio-area card" id="audio" style="padding:16px; margin-top:18px;">
+            <h3>Reproductor de audio</h3>
+            <p class="small">Arrastrá o seleccioná archivos de audio (.mp3, .wav) para reproducirlos localmente. También podés cargar varias pistas.</p>
+
+            <div class="drop" id="dropzone">
+              <input id="fileInput" type="file" accept="audio/*" multiple style="display:none">
+              <button class="btn" id="btnChoose" type="button">Seleccionar archivos</button>
+              <div id="filesList" class="small" style="margin-top:8px; text-align:left"></div>
+            </div>
+
+            <audio id="player" controls preload="none" style="width:100%; margin-top:10px">
+              Tu navegador no soporta el elemento de audio.
+            </audio>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>Aprendé guitarra conmigo</h2>
+        <p>Si querés tomar clases y aprender guitarra paso a paso, hacé clic abajo:</p>
+        <a href="https://sotelo512.github.io/landing-page/" class="btn" target="_blank">Aprende guitarra conmigo</a>
+      </section>
+
+
+      <!-- RIGHT COLUMN (ASIDE) -->
+      <aside>
+        <div class="card contact" id="contact">
+          <h3>Contacto</h3>
+          <div class="meta">
+            <div><strong>Email:</strong> <a href="mailto:sotelo512@gmail.com" style="color:var(--accent); text-decoration:none">sotelo512@gmail.com</a></div>
+            <div style="margin-top:8px"><strong>WhatsApp:</strong> <a href="https://wa.me/543624998681" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none">+54 9 3624 998681</a></div>
+            <div style="margin-top:8px"><strong>Disponibilidad:</strong> Búsqueda de banda / Proyectos / Producción</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <form id="contactForm" onsubmit="handleContact(event)">
+              <label style="font-size:13px; color:var(--muted)">Nombre</label><br>
+              <input type="text" id="c_name" placeholder="Tu nombre" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:#fff"><br>
+              <label style="font-size:13px; color:var(--muted); margin-top:8px; display:block">Email</label>
+              <input type="email" id="c_email" placeholder="tu@ejemplo.com" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:#fff"><br>
+              <label style="font-size:13px; color:var(--muted); margin-top:8px; display:block">Mensaje</label>
+              <textarea id="c_msg" rows="3" placeholder="Escribe tu mensaje" style="width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:#fff"></textarea>
+              <div style="display:flex; gap:8px; margin-top:10px">
+                <button class="btn cta" type="submit">Enviar (email)</button>
+                <a class="btn" href="https://wa.me/543624998681?text=Hola%20Jonathan%20Ariel%20Sotelo%2C%20estoy%20interesado%20en%20contactarte" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+              </div>
+            </form>
+          </div>
+
+          <div style="margin-top:14px">
+            <div style="font-size:13px; color:var(--muted)">Redes</div>
+            <div class="socials">
+              <a href="https://www.instagram.com/j.arielsotelo" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="white" stroke-opacity="0.9" stroke-width="1.2"/><circle cx="12" cy="12" r="3.2" stroke="white" stroke-opacity="0.9" stroke-width="1.2"/><circle cx="17.5" cy="6.5" r="0.6" fill="white"/></svg>
+                <span style="opacity:0.95">@j.arielsotelo</span>
+              </a>
+
+              <a href="https://www.youtube.com/@j.arielsotelo" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 7.5s-.2-1.6-.8-2.3c-.8-.9-1.7-.9-2.1-1C15.8 4 12 4 12 4s-3.8 0-7.1.2c-.4 0-1.3.1-2.1 1C2.2 5.9 2 7.5 2 7.5S2 9.4 2 11.3v1.4C2 15 2.2 17 2.2 17s.2 1.6.8 2.3c.8.9 1.9.9 2.4 1 .9.1 6.6.2 6.6.2s3.8 0 7.1-.2c.4 0 1.3-.1 2.1-1 .6-.7.8-2.3.8-2.3S22 15 22 13.1v-1.4C22 9.4 22 7.5 22 7.5z" stroke="white" stroke-width="0.6" /></svg>
+                <span style="opacity:0.95">YouTube</span>
+              </a>
+
+              <a href="https://www.facebook.com/ariel.sotelo.9/" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 9h2.2V6.5H14c-1.1 0-1.8.7-1.8 1.8V11H10v2.3h2.2V20H15v-6.7H17.5L17 11H15v-1.2C15 9 15 9 14 9z" stroke="white" stroke-width="0.6"/></svg>
+                <span style="opacity:0.95">Facebook</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © Jonathan Ariel Sotelo — Guitarrista y Productor Musical • Diseñado para presentación profesional
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Contact form handler (opens mail client) ----------
+    function handleContact(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('c_name').value || 'Contacto');
+      const email = encodeURIComponent(document.getElementById('c_email').value || '');
+      const msg = encodeURIComponent(document.getElementById('c_msg').value || '');
+      const subject = encodeURIComponent('Contacto desde landing - ' + name);
+      const body = encodeURIComponent('Nombre: ' + (name || '') + '\\nEmail: ' + (email || '') + '\\n\\nMensaje:\\n' + (msg || ''));
+      // mailto fallback
+      window.location.href = `mailto:sotelo512@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // ---------- Audio dropzone & player ----------
+    (function(){
+      const drop = document.getElementById('dropzone');
+      const input = document.getElementById('fileInput');
+      const btn = document.getElementById('btnChoose');
+      const filesList = document.getElementById('filesList');
+      const player = document.getElementById('player');
+
+      btn.addEventListener('click', ()=> input.click());
+      input.addEventListener('change', handleFiles);
+
+      drop.addEventListener('dragover', (ev)=>{ ev.preventDefault(); drop.style.borderColor = 'rgba(255,255,255,0.18)'; });
+      drop.addEventListener('dragleave', ()=>{ drop.style.borderColor = 'rgba(255,255,255,0.07)'; });
+      drop.addEventListener('drop', (ev)=>{ ev.preventDefault(); drop.style.borderColor = 'rgba(255,255,255,0.07)'; const files = ev.dataTransfer.files; handleFileList(files); });
+
+      function handleFiles(){ handleFileList(input.files); }
+
+      function handleFileList(list){
+        if(!list || list.length===0) return;
+        const arr = Array.from(list).filter(f => f.type.startsWith('audio/'));
+        if(arr.length===0){
+          filesList.textContent = 'No se subieron archivos de audio válidos.';
+          return;
+        }
+        filesList.innerHTML = '';
+        arr.forEach((f,i) => {
+          const el = document.createElement('div');
+          el.style.padding = '6px 0';
+          el.style.fontSize = '13px';
+          el.style.color = 'var(--muted)';
+          el.textContent = (i+1)+'. ' + f.name + ' ('+ Math.round(f.size/1024) +' KB)';
+          el.style.cursor = 'pointer';
+          el.addEventListener('click', ()=> playFile(f));
+          filesList.appendChild(el);
+        });
+        playFile(arr[0]);
+      }
+
+      function playFile(file){
+        const url = URL.createObjectURL(file);
+        player.src = url;
+        player.play().catch(()=>{ /* autoplay blocked */ });
+      }
+    })();
+
+    // ---------- Función para cargar imagen de fondo desde archivo local ----------
+    window.loadBg = function(file){
+      if(!file) return;
+      const url = URL.createObjectURL(file);
+      const bg = document.getElementById('bg');
+      bg.style.backgroundImage = `url('${url}')`;
+    }
+
+  </script>
+</body>
+</html>
